@@ -1,0 +1,34 @@
+{
+  "analysisId": "247fb95f-e353-4f52-9083-46eaa1b36d8b",
+  "mode": "BASIC",
+  "items": [
+    {
+      "source": "粘贴文本",
+      "status": "SUCCESS",
+      "basics": {
+        "name": "林晓",
+        "education": "【未提及】",
+        "major": "软件工程",
+        "skills": [
+          "Java"
+        ],
+        "projectNames": [],
+        "evidence": {
+          "name": [
+            "姓名：林晓"
+          ],
+          "education": [],
+          "major": [
+            "专业：软件工程"
+          ],
+          "skills": [
+            "技能：Java"
+          ],
+          "projectNames": []
+        }
+      },
+      "hrReview": null,
+      "error": null
+    }
+  ]
+}

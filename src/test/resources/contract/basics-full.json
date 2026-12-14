@@ -1,0 +1,28 @@
+{
+  "name": "林晓",
+  "education": "本科",
+  "major": "软件工程",
+  "skills": [
+    "Java"
+  ],
+  "projectNames": [
+    "简历助手"
+  ],
+  "evidence": {
+    "name": [
+      "姓名：林晓"
+    ],
+    "education": [
+      "学历：本科"
+    ],
+    "major": [
+      "专业：软件工程"
+    ],
+    "skills": [
+      "技能：Java"
+    ],
+    "projectNames": [
+      "项目：简历助手"
+    ]
+  }
+}

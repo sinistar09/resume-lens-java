@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resume Lens · 简历文本信息抽取工具</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#143632;font:16px/1.65 system-ui}main{max-width:940px;margin:auto;padding:5vw 20px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}b,a,summary{color:#086c60}b{letter-spacing:.16em}h1{font-size:clamp(26px,4vw,40px);margin:.4em 0}form,article{background:white;border:1px solid #d6e3de;border-radius:18px;padding:clamp(16px,4vw,32px);margin:20px 0}button,select,textarea,input{font:inherit;border-radius:9px;border:1px solid #bacdc6;padding:10px;color:inherit}textarea,input{display:block;width:100%;margin:8px 0 16px;background:#fafcfb}button{background:#086c60;color:white;padding:10px 26px;cursor:pointer}button:disabled{opacity:.55}small{color:#526965}article{overflow-wrap:anywhere}summary{cursor:pointer}pre{white-space:pre-wrap}strong{color:#993e22}h2{font-size:20px}
+</style>
+<main>
+<b>RESUME / LENS</b><h1>简历文本信息抽取工具</h1>
+<strong th:if="${demo}">演示模式 · 返回固定样例，不分析真实内容。</strong>
+<form id="analysis">
+<header><select aria-label="输入来源" id="source"><option value="paste">粘贴文本</option><option value="files">上传 TXT · 可多选</option></select>
+<select aria-label="分析模式" id="mode"><option value="BASIC">简洁提取</option><option value="HR">HR 深度点评</option></select></header>
+<p id="paste"><label>简历正文<textarea id="resume" rows="8" placeholder="粘贴至少 10 个非空白字符，保留原始段落。"></textarea></label></p>
+<p id="upload" hidden><label>UTF-8 简历文件<input id="files" type="file" multiple accept=".txt"></label></p>
+<label id="jobLabel" hidden>岗位描述（可选）<textarea id="job" rows="3"></textarea></label>
+<footer><small>接入模型后，正文会发送至模型服务商。请使用虚构数据。</small><button>开始分析 →</button></footer>
+</form>
+<footer><span id="status" role="status"></span><a id="download" hidden>下载 CSV ↓</a></footer><section id="results"></section>
+</main>
+<script src="/app.js"></script>
+</html>

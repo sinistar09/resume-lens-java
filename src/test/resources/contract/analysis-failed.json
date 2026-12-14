@@ -1,0 +1,10 @@
+{
+  "source": "bad.txt",
+  "status": "FAILED",
+  "basics": null,
+  "hrReview": null,
+  "error": {
+    "code": "EMPTY_TEXT",
+    "message": "简历内容为空"
+  }
+}

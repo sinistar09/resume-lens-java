@@ -1,0 +1,26 @@
+{
+  "strengths": [
+    {
+      "comment": "简历列出了 Java 技能。",
+      "evidence": [
+        "技能：Java"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "comment": "未说明项目规模",
+      "evidence": [
+        "项目：简历助手"
+      ]
+    }
+  ],
+  "fitSuggestions": [
+    {
+      "comment": "补充 Java 项目职责",
+      "evidence": [
+        "技能：Java"
+      ]
+    }
+  ]
+}
