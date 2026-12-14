@@ -1,0 +1,15 @@
+package com.team.resume.common;
+
+public enum ErrorCode {
+    INVALID_REQUEST,
+    EMPTY_TEXT,
+    INPUT_TOO_LONG,
+    INVALID_FILE_TYPE,
+    INVALID_ENCODING,
+    FILE_READ_ERROR,
+    REQUEST_TOO_LARGE,
+    MODEL_CALL_FAILED,
+    MODEL_OUTPUT_INVALID,
+    ANALYSIS_NOT_FOUND,
+    INTERNAL_ERROR
+}

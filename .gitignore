@@ -1,0 +1,9 @@
+.gradle*/
+build/
+.idea/
+.vscode/
+*.iml
+.env*
+*.csv
+*.log
+application-local.*
