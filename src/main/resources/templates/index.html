@@ -1,23 +1,83 @@
 <!doctype html>
 <html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Resume Lens · 简历文本信息抽取工具</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#143632;font:16px/1.65 system-ui}main{max-width:940px;margin:auto;padding:5vw 20px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}b,a,summary{color:#086c60}b{letter-spacing:.16em}h1{font-size:clamp(26px,4vw,40px);margin:.4em 0}form,article{background:white;border:1px solid #d6e3de;border-radius:18px;padding:clamp(16px,4vw,32px);margin:20px 0}button,select,textarea,input{font:inherit;border-radius:9px;border:1px solid #bacdc6;padding:10px;color:inherit}textarea,input{display:block;width:100%;margin:8px 0 16px;background:#fafcfb}button{background:#086c60;color:white;padding:10px 26px;cursor:pointer}button:disabled{opacity:.55}small{color:#526965}article{overflow-wrap:anywhere}summary{cursor:pointer}pre{white-space:pre-wrap}strong{color:#993e22}h2{font-size:20px}
-</style>
-<main>
-<b>RESUME / LENS</b><h1>简历文本信息抽取工具</h1>
-<strong th:if="${demo}">演示模式 · 返回固定样例，不分析真实内容。</strong>
-<form id="analysis">
-<header><select aria-label="输入来源" id="source"><option value="paste">粘贴文本</option><option value="files">上传 TXT · 可多选</option></select>
-<select aria-label="分析模式" id="mode"><option value="BASIC">简洁提取</option><option value="HR">HR 深度点评</option></select></header>
-<p id="paste"><label>简历正文<textarea id="resume" rows="8" placeholder="粘贴至少 10 个非空白字符，保留原始段落。"></textarea></label></p>
-<p id="upload" hidden><label>UTF-8 简历文件<input id="files" type="file" multiple accept=".txt"></label></p>
-<label id="jobLabel" hidden>岗位描述（可选）<textarea id="job" rows="3"></textarea></label>
-<footer><small>接入模型后，正文会发送至模型服务商。请使用虚构数据。</small><button>开始分析 →</button></footer>
-</form>
-<footer><span id="status" role="status"></span><a id="download" hidden>下载 CSV ↓</a></footer><section id="results"></section>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resume Lens · 简历文本信息抽取工具</title>
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/workspace.css">
+    <script defer src="/app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 8h6m-6 4h4"/></symbol>
+    <symbol id="document" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8l-5-5v5h5M9 12h6m-6 4h4"/></symbol>
+    <symbol id="uploadIcon" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="m10 4 2.5 7L19 13l-6.5 2L10 22l-2.5-7L1 13l6.5-2zM19 2v6m-3-3h6"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M4 4v16h16M9 15v-4m5 4V5m5 10V8"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-5"/></symbol>
+</svg>
+<header><div class="wrap row">
+    <div class="brand"><span><svg><use href="#lens"/></svg></span>Resume Lens</div>
+    <span class="demo" th:if="${demo}">演示模式<span> · 固定样例</span></span>
+    <div class="themes" role="group" aria-label="页面主题">
+        <label title="跟随系统"><input type="radio" name="theme" value="system" aria-label="跟随系统" checked>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg>
+        </label>
+        <label title="浅色模式"><input type="radio" name="theme" value="light" aria-label="浅色模式">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </label>
+        <label title="深色模式"><input type="radio" name="theme" value="dark" aria-label="深色模式">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></svg>
+        </label>
+    </div>
+</div></header>
+<main class="wrap">
+    <h1>简历分析工作台</h1>
+    <p class="subtitle">提取简历关键信息，或结合目标岗位获取 HR 点评。</p>
+    <div class="workspace">
+        <form id="analysis" class="panel">
+            <fieldset id="controls">
+                <div class="row"><h2><svg><use href="#document"/></svg>简历输入</h2>
+                    <button id="sample" type="button" class="link">填入示例</button>
+                </div>
+                <div class="tabs" role="group" aria-label="输入方式">
+                    <label><input type="radio" name="source" value="paste" checked>粘贴文本</label>
+                    <label><input type="radio" name="source" value="files"><svg><use href="#uploadIcon"/></svg>上传 TXT</label>
+                </div>
+                <div id="paste" class="editor">
+                    <textarea aria-label="简历正文" id="resume" placeholder="在此粘贴简历正文，至少 10 个非空白字符…"></textarea>
+                    <div class="row"><button id="clear" class="link" type="button">清空</button><span id="count">0 字</span></div>
+                </div>
+                <div id="upload" hidden>
+                    <label id="drop"><input id="files" type="file" multiple accept=".txt"><svg><use href="#uploadIcon"/></svg>
+                        <b>拖放文件，或点击选择</b><span>支持多份 UTF-8 编码的 TXT 文件</span>
+                    </label>
+                    <ul id="queue"></ul>
+                </div>
+                <h3>分析模式</h3>
+                <div class="modes" role="group" aria-label="分析模式">
+                    <label><input type="radio" name="mode" value="BASIC" checked><span>简洁提取<small>提取五类基础信息</small></span></label>
+                    <label><input type="radio" name="mode" value="HR"><span>HR 深度点评<small>含优势、短板与建议</small></span></label>
+                </div>
+                <label id="jobLabel" hidden>岗位描述（可选）<textarea id="job" rows="3" placeholder="粘贴目标岗位的职责和要求"></textarea></label>
+                <p id="error" role="alert"></p>
+                <button id="run" type="submit"><svg><use href="#spark"/></svg><span>开始分析</span></button>
+            </fieldset>
+        </form>
+        <section class="panel output" aria-labelledby="resultTitle">
+            <div class="row"><h2 id="resultTitle"><svg><use href="#chart"/></svg>分析结果</h2>
+                <a id="download" hidden>下载 CSV ↓</a>
+            </div>
+            <div id="empty">
+                <img src="/document.svg" alt="" width="206" height="160">
+                <strong id="hint">等待分析</strong>
+                <p id="guide">输入简历并开始分析，结果将在这里显示。</p>
+            </div>
+            <div id="status" role="status"></div><div id="results"></div>
+        </section>
+    </div>
+    <footer><svg><use href="#shield"/></svg>请使用虚构简历。</footer>
 </main>
-<script src="/app.js"></script>
+</body>
 </html>
