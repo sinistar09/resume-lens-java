@@ -8,7 +8,7 @@
 | HR 深度点评（`HR`） | 在基础信息上增加优势、短板和岗位适配建议，可选填岗位描述 |
 
 ## 页面展示
-![web前端](/docs/media/web.gif)
+https://github.com/user-attachments/assets/1456c040-18ff-48e7-ba5c-d0ac42756b0f
 
 ## 快速体验
 
