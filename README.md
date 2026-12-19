@@ -31,8 +31,22 @@ cd resume-lens-java
 .\gradlew.bat bootRun --args="--spring.profiles.active=demo"
 ```
 
-看到 `Started ResumeXApplication` 后，保持终端运行，打开 [http://localhost:8080/](http://localhost:8080/)。按 `Ctrl+C` 停止服务。
+Web 服务启动成功后会自动打开默认浏览器，演示和正式模式均适用。若未弹出，请手动访问 [http://localhost:8080/](http://localhost:8080/)。保持终端运行，按 `Ctrl+C` 停止服务。
 
+如需关闭自动打开，可在启动参数中加入 `--resume.open-browser=false`，例如 `./gradlew bootRun --args="--resume.open-browser=false"`。控制台模式不会打开浏览器。
+
+
+### 在网页中配置 DeepSeek
+
+演示模式只返回固定样例，不需要密钥。要分析实际输入，先停止演示服务，再运行 `./gradlew bootRun`（Windows PowerShell：`.\gradlew.bat bootRun`），不要加 `demo` 参数。
+
+1. 访问 `http://localhost:8080/`，点击右上角「API 设置」。
+2. 粘贴 DeepSeek API Key，模型名称可留空。需要下次自动使用时勾选「记住 API Key」，再点击「应用设置」。这一步不调用模型，也不验证余额。
+3. 输入虚构简历，点击「开始分析」。真实调用会将正文发送至 DeepSeek 并可能产生费用。批量和 HR 分析会发起多次请求。
+
+默认不勾选，临时密钥刷新即清除。记忆功能仅供本机使用：密钥存入系统密钥库，浏览器通过有效期一年的 HttpOnly Cookie 保存随机标识，不保存密钥原文。请使用同一浏览器和地址，不要在共享设备上勾选。系统密钥库不可用时可取消勾选，临时使用。
+
+随时打开「API 设置」→「清除密钥」即可删除本机记录。取消勾选并应用也会删除已保存的密钥；如需继续临时使用，请重新填写。清除浏览器数据前请先在网页清除密钥，否则需在系统密钥管理器中删除 `Resume Lens - DeepSeek` 条目。此操作不撤销 DeepSeek 平台上的密钥，也不修改服务端环境变量。网页填写的密钥仅发往 DeepSeek 官方服务，控制台仍使用服务端配置。
 
 ### 试一遍完整流程
 
